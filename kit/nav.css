@@ -1,0 +1,32 @@
+/* menu and page transitions for the home page */
+:root{--lcd:#0A1511}
+.menu-btn{background:none;border:0;cursor:pointer}
+.nav .menu-btn{margin-left:20px}
+
+.menu-btn{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(217,191,140,.6);font-size:0!important;position:relative}
+.menu-btn::before,.menu-btn::after{content:"";position:absolute;left:14px;right:14px;height:1.5px;background:var(--ivory)}
+.menu-btn::before{top:19px}.menu-btn::after{top:25px}
+.mnu{position:fixed;inset:0;z-index:200;background:rgba(4,12,9,.94);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.mnu.on{opacity:1;visibility:visible;transition:opacity .4s}
+.mnu nav{width:min(560px,100%);background:var(--lcd);border:1px solid rgba(217,191,140,.35);border-radius:14px;padding:16px 0 10px;transform:scale(.94);transition:transform .6s var(--ease)}
+.mnu.on nav{transform:none}
+.mnu nav::before{content:"Menu";display:block;font:500 13px var(--sans);color:var(--sage);padding:0 22px 12px;border-bottom:1px solid rgba(157,179,166,.2);margin-bottom:6px}
+.mnu ul{list-style:none}
+.mnu li a{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 22px;font:400 clamp(22px,3vw,30px) var(--serif);opacity:0;transform:translateX(-14px);transition:opacity .4s calc(var(--i) * 50ms + 150ms),transform .5s var(--ease) calc(var(--i) * 50ms + 150ms),background .2s,color .2s}
+.mnu.on li a{opacity:1;transform:none}
+.mnu li a::after{content:"";width:9px;height:9px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);opacity:.5}
+.mnu li a:hover,.mnu li a:focus-visible{background:var(--gold);color:var(--deep);outline:0}
+.mnu li a[aria-current]{color:var(--gold)}
+.mnu li a[aria-current]:hover{color:var(--deep)}
+.mnu-x{position:fixed;top:20px;right:var(--pad);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,191,140,.6)!important;font:500 13px var(--sans)}
+.mnu-f{position:fixed;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:26px;font:400 14px var(--sans);color:var(--sage)}
+.mnu-f a{min-height:44px;display:inline-flex;align-items:center}
+@property --d{syntax:'<length>';inherits:true;initial-value:90vmax}
+@property --tw{syntax:'<angle>';inherits:true;initial-value:0deg}
+.tro{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden;--d:90vmax;--tw:0deg}
+.tro i{position:absolute;left:50%;top:50%;width:220vmax;height:160vmax;margin:-160vmax 0 0 -110vmax;background:#06130F;box-shadow:0 2px 0 rgba(217,191,140,.55);transform-origin:50% 100%;transform:rotate(calc(var(--k) * 45deg + var(--tw))) translateY(calc(var(--d) * -1))}
+html.tr-out .tro{--d:-3vmax;--tw:28deg;transition:--d .62s cubic-bezier(.7,0,.25,1),--tw .62s cubic-bezier(.7,0,.25,1)}
+html.tr-in .tro{--d:-3vmax;--tw:28deg}
+html.tr-in.tr-done .tro{--d:90vmax;--tw:0deg;transition:--d 1s var(--ease) .08s,--tw 1s var(--ease) .08s}
+.mnu ul{margin:0;padding:0}.mnu-x,.mnu button{background:none;border:0;cursor:pointer;color:inherit}
+.nav ul a{min-height:44px;display:inline-flex;align-items:center}

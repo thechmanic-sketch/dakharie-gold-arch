@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="brand/mark-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.toggle('rm', matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('ds-motion') !== 'on');</script>
+<script>document.documentElement.classList.toggle('rm', matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('ds-motion') !== 'on');if(sessionStorage.getItem('dsTr')){document.documentElement.classList.add('tr-in');sessionStorage.removeItem('dsTr')}</script>
 <style>
 :root{--forest:#0D2A21;--deep:#081C16;--gold:#D9BF8C;--ivory:#F5EFE3;--sage:#9DB3A6;--rose:#C9556B;--serif:'Cormorant',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--pad:clamp(18px,3.5vw,50px);--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -302,9 +302,16 @@ html.has-cur :is(input,textarea,select){cursor:auto!important}
 .cur.ph i{left:-30px;top:-22px;width:60px;height:44px;border-color:#fff}
 .cur.ph.lock i{border-color:#7DDB8A}.cur.ph i::after{opacity:1;background:#fff}.cur.ph.lock i::after{background:#7DDB8A}
 .cur.dn i{transform:scale(.85)}
+/* solid colour in place of gradients */
+.quote::before{background:rgba(10,22,16,.62)!important}
+.a3-cam{background:var(--deep)!important}
+.cam{background-image:none!important}
+.h-left,.h-right{white-space:nowrap}
 </style>
+<link rel="stylesheet" href="kit/nav.css">
 </head>
 <body id="top">
+<div class="tro" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></div>
 <div id="intro" aria-hidden="true"><div class="ip ip-t"></div><div class="ip ip-b"></div>
 <div class="ip-lens"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(217,191,140,.5)" stroke-width=".4"/><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(217,191,140,.3)" stroke-width=".3"/><path id="ipp" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" fill="none"/><text><textPath href="#ipp">DAKHARIE&#160;SCENES&#160;&#160;50mm&#160;&#160;1:1.4&#160;&#160;MEMORIES&#160;TRANSCEND</textPath></text></svg><img src="brand/mark-light.png" alt=""></div></div>
 <script>(()=>{const el=document.getElementById('intro');
@@ -316,7 +323,7 @@ setTimeout(()=>{el.classList.add('click')},1150);
 setTimeout(()=>{done();el.classList.add('open');setTimeout(()=>el.remove(),800)},1300);})();</script>
 <nav class="nav" id="nav" aria-label="Main">
   <a href="#top" aria-label="Dakharie Scenes, back to top"><img src="brand/logo-light.png" alt=""></a>
-  <ul><li><a href="#trio">Celebrations</a></li><li><a href="#menu">Packages</a></li><li><a href="https://wa.me/27670713717">Enquire</a></li></ul>
+  <ul><li><a href="portfolio.html">Portfolio</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="book.html">Book a shoot</a></li></ul><button class="menu-btn">Menu</button>
 </nav>
 
 <header class="hero" id="hero">
@@ -536,5 +543,7 @@ if(ph&&!c.classList.contains('ph')){c.classList.remove('lock');clearTimeout(lt);
 c.classList.toggle('ph',!!ph);c.classList.toggle('ln',!!ln);c.classList.toggle('off',!!off);if(!ph){clearTimeout(lt);c.classList.remove('lock')}});
 addEventListener('pointerdown',()=>c.classList.add('dn'));addEventListener('pointerup',()=>c.classList.remove('dn'));
 (function f(){const k=rm?1:.3;cx+=(x-cx)*k;cy+=(y-cy)*k;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(f)})();})();</script>
+<script>window.__ownLenis = true;</script>
+<script src="kit/site.js?v=2"></script>
 </body>
 </html>

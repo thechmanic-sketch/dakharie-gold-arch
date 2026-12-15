@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" class="pg">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a shoot | Dakharie Scenes</title>
+<meta name="description" content="Set up your shoot on the camera: occasion, package, date, place and name. It sends to Dakharie Scenes on WhatsApp.">
+<meta name="theme-color" content="#081C16">
+<link rel="icon" type="image/png" href="brand/mark-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.toggle('rm', matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('ds-motion') !== 'on');if(sessionStorage.getItem('dsTr')){document.documentElement.classList.add('tr-in');sessionStorage.removeItem('dsTr')}</script>
+<link rel="stylesheet" href="kit/site.css">
+<style>
+.cb-hero{padding:140px var(--pad) 30px;text-align:center}
+.cb-hero h1{font:300 clamp(52px,8vw,130px)/.92 var(--serif)}
+.cb-hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.cb-hero h1 .ln>span{display:block}
+.cb-hero p{color:var(--sage);max-width:50ch;margin:18px auto 0}
+.cam{position:relative;width:min(980px,calc(100% - 2 * var(--pad)));margin:40px auto clamp(90px,10vw,140px);background:#101A16;border-radius:34px;padding:56px 34px 34px;box-shadow:inset 0 0 0 1px rgba(217,191,140,.25),0 40px 80px -30px rgba(0,0,0,.8)}
+.cam-top{position:absolute;top:-30px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 70px}
+.hump{width:190px;height:34px;background:#101A16;border-radius:18px 18px 0 0;box-shadow:inset 0 1px 0 rgba(217,191,140,.25);margin:0 auto;position:absolute;left:50%;transform:translateX(-50%);top:4px}
+.mode-dial{width:84px;height:22px;border-radius:6px;background:#1A2621;box-shadow:inset 0 0 0 1px rgba(217,191,140,.3)}
+.shutter{position:relative;width:70px;height:70px;border-radius:50%;background:#1A2621;box-shadow:inset 0 0 0 1px rgba(217,191,140,.4);display:grid;place-items:center;transform:translateY(4px)}
+.shutter button{width:50px;height:50px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #1A2621,0 0 0 1.5px var(--gold);transition:transform .12s}
+.shutter button:active{transform:scale(.86)}
+.shutter span{position:absolute;top:-28px;white-space:nowrap;font:500 12px var(--sans);color:var(--gold)}
+.cam-body{display:grid;grid-template-columns:1fr 190px;gap:30px;align-items:center}
+.scr{position:relative;background:var(--lcd);border-radius:12px;aspect-ratio:3/2;box-shadow:0 0 0 8px #050A08,0 0 0 9px rgba(217,191,140,.25);overflow:hidden;display:grid;grid-template-columns:150px 1fr}
+.tabs{border-right:1px solid rgba(157,179,166,.2);display:flex;flex-direction:column;padding:10px 0}
+.tabs button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;font:500 14px var(--sans);color:var(--sage);text-align:left;transition:background .2s,color .2s}
+.tabs button svg{flex:none}
+.tabs button[aria-selected="true"]{background:var(--gold);color:var(--deep)}
+.tabs button.ok:not([aria-selected="true"]){color:var(--ivory)}
+.tabs button .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:transparent}
+.tabs button.ok .dot{background:#7FC29B}
+.pane{padding:16px 20px;overflow:auto;position:relative}
+.pane h2{font:500 13px var(--sans);color:var(--sage);margin-bottom:10px;display:flex;justify-content:space-between}
+.opts{list-style:none}
+.opts li label{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;font:400 17px var(--sans);cursor:pointer;transition:background .2s}
+.opts li label small{color:var(--gold);font-size:13px;white-space:nowrap}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:hover{background:rgba(217,191,140,.1)}
+.opts input:checked+label{background:rgba(217,191,140,.18);box-shadow:inset 3px 0 0 var(--gold)}
+.opts input:focus-visible+label{outline:2px solid var(--gold);outline-offset:-2px}
+.lcd-in{display:block;margin-bottom:14px}
+.lcd-in span{display:block;font:500 13px var(--sans);color:var(--sage);margin-bottom:6px}
+.lcd-in input,.lcd-in textarea{width:100%;min-height:48px;background:#13221C;border:1px solid rgba(157,179,166,.3);border-radius:6px;color:var(--ivory);font:400 17px var(--sans);padding:10px 12px;color-scheme:dark}
+.lcd-in textarea{min-height:80px;resize:vertical}
+.lcd-in input:focus,.lcd-in textarea:focus{outline:0;border-color:var(--gold)}
+.lcd-in input[aria-invalid="true"]{border-color:var(--rose)}
+.rv dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px}
+.rv dt{color:var(--sage)}
+.rv dd.miss{color:var(--rose)}
+.rv p{color:var(--sage);font-size:14px;margin-top:14px}
+.hud{position:absolute;right:12px;top:10px;display:flex;gap:10px;align-items:center;font:500 11px var(--sans);color:var(--sage);pointer-events:none}
+.bat{width:20px;height:10px;border:1.5px solid currentColor;border-radius:2px;position:relative}
+.bat::before{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.msg{position:absolute;left:20px;right:20px;bottom:12px;font:500 13px var(--sans);color:var(--rose);min-height:18px}
+/* controls on the right of the screen */
+.ctl{display:grid;justify-items:center;gap:22px}
+.pad{position:relative;width:150px;height:150px;border-radius:50%;background:#1A2621;box-shadow:inset 0 0 0 1px rgba(217,191,140,.3)}
+.pad button{position:absolute;width:46px;height:46px;display:grid;place-items:center;color:var(--ivory);border-radius:50%}
+.pad button:hover{color:var(--gold)}
+.pad .u{top:2px;left:52px}.pad .d{bottom:2px;left:52px}.pad .l{left:2px;top:52px}.pad .r{right:2px;top:52px}
+.pad .ok{left:44px;top:44px;width:62px;height:62px;background:#0E1713;box-shadow:inset 0 0 0 1px rgba(217,191,140,.45);font:500 13px var(--sans)}
+.ctl small{color:var(--sage);font-size:13px;text-align:center;max-width:20ch}
+.after{display:none;text-align:center;margin-top:20px}
+.after.on{display:block}
+.after p{color:var(--sage);margin-bottom:12px}
+@media (max-width:860px){
+  .cam{padding:46px 14px 20px;border-radius:24px}
+  .cam-top{padding:0 30px}
+  .hump{width:120px}
+  .cam-body{grid-template-columns:1fr}
+  .scr{aspect-ratio:auto;grid-template-columns:1fr;min-height:420px}
+  .tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(157,179,166,.2);padding:0;scrollbar-width:none}
+  .tabs button{flex:none;padding:0 12px}
+  .tabs button svg{display:none}
+  .ctl{grid-template-columns:auto 1fr;align-items:center;justify-items:start}
+  .pad{width:130px;height:130px}.pad .u,.pad .d{left:42px}.pad .l,.pad .r{top:42px}.pad .ok{left:34px;top:34px}
+  .hud{display:none}
+}
+</style>
+</head>
+<body>
+<div class="tro" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></div>
+<header class="top"><a href="index.html" aria-label="Dakharie Scenes, home"><img src="brand/logo-light.png" alt=""></a><nav class="top-n" aria-label="Main"><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="about.html">About</a></nav><div class="hdr-r"><a class="shut shut-sm" href="book.html">Book</a><button class="menu-btn">Menu</button></div></header>
+<main id="main">
+<section class="cb-hero">
+  <h1><span class="ln"><span>Set up your shoot</span></span></h1>
+  <p>Work through the camera menu: occasion, package, date, place and name. Then press the shutter. WhatsApp opens with your message ready.</p>
+</section>
+<form class="cam" id="f" novalidate aria-label="Booking camera">
+  <div class="cam-top" aria-hidden="false"><span class="mode-dial" aria-hidden="true"></span><span class="hump" aria-hidden="true"></span><span class="shutter"><span>Press to send</span><button type="submit" aria-label="Send booking on WhatsApp"></button></span></div>
+  <div class="cam-body">
+    <div class="scr">
+      <div class="tabs" role="tablist" aria-label="Booking settings" aria-orientation="vertical"></div>
+      <div class="pane">
+        <div class="hud" aria-hidden="true"><span>DS</span><span class="bat"></span></div>
+        <section role="tabpanel" data-p="0"><h2>Occasion</h2><ul class="opts" id="o-occ"></ul></section>
+        <section role="tabpanel" data-p="1" hidden><h2>Package</h2><ul class="opts" id="o-pk"></ul></section>
+        <section role="tabpanel" data-p="2" hidden><h2>Date</h2><label class="lcd-in"><span>Day of the shoot</span><input id="dt" type="date"></label><label class="lcd-in"><span>Start time (optional)</span><input id="tm" type="time"></label></section>
+        <section role="tabpanel" data-p="3" hidden><h2>Place</h2><label class="lcd-in"><span>Venue or area</span><input id="vn" autocomplete="off"></label></section>
+        <section role="tabpanel" data-p="4" hidden><h2>Name</h2><label class="lcd-in"><span>Your name</span><input id="nm" autocomplete="name"></label><label class="lcd-in"><span>Note (optional)</span><textarea id="nt"></textarea></label></section>
+        <section role="tabpanel" data-p="5" hidden class="rv"><h2>Review</h2><dl id="rv"></dl><p>All set? Press the shutter on top of the camera.</p></section>
+        <p class="msg" aria-live="polite"></p>
+      </div>
+      <div class="flash" aria-hidden="true"></div>
+    </div>
+    <div class="ctl">
+      <div class="pad">
+        <button type="button" class="u" aria-label="Up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button type="button" class="l" aria-label="Previous setting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="ok">OK</button>
+        <button type="button" class="r" aria-label="Next setting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="d" aria-label="Down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <small>Up and down to choose, OK to confirm and move on. Or just tap the screen.</small>
+    </div>
+  </div>
+  <div class="after"><p>WhatsApp should have opened. If it didn't, use this button.</p><a class="shut" id="again" href="#">Open WhatsApp</a></div>
+</form>
+</main>
+<footer class="ft">
+  <img class="ft-lg" src="brand/logo-tagline-light.png" alt="Dakharie Scenes. Memories transcend.">
+  <p class="ft-big">Tell us about your day</p>
+  <a class="shut" href="book.html">Book a shoot</a>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="about.html">About</a><a href="book.html">Book a shoot</a><a href="https://wa.me/27670713717">067 071 3717</a><a href="https://instagram.com/dakhariescenes">Instagram</a></nav>
+</footer>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="kit/data.js?v=12"></script>
+<script src="kit/site.js?v=2"></script>
+<script>
+(() => {
+  const { SERVICES, wa, rm } = DS, G = gsap, $ = s => document.querySelector(s);
+  const ic = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${d}</svg>`;
+  const TABS = [['Occasion', ic('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>')], ['Package', ic('<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16"/>')], ['Date', ic('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>')], ['Place', ic('<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>')], ['Name', ic('<circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/>')], ['Review', ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')]];
+  const OCC = [['love', 'Wedding'], ['matric', 'Matric ball'], ['grad', 'Graduation'], ['events', 'Party or night out'], ['portrait', 'Portrait or studio'], ['corp', 'Corporate or aerial'], ['food', 'Food or venue']];
+  const st = { occ: null, pk: null };
+  const tabs = $('.tabs'), panels = [...document.querySelectorAll('[role=tabpanel]')];
+  tabs.innerHTML = TABS.map(([l, i], k) => `<button type="button" role="tab" id="t${k}" aria-selected="${!k}" tabindex="${k ? -1 : 0}">${i}${l}<span class="dot"></span></button>`).join('');
+  panels.forEach((p, k) => p.setAttribute('aria-labelledby', 't' + k));
+  const tb = [...tabs.children];
+  $('#o-occ').innerHTML = OCC.map(([k, l]) => `<li><input type="radio" name="occ" id="oc-${k}" value="${k}"><label for="oc-${k}">${l}</label></li>`).join('');
+  function fillPk() {
+    const list = SERVICES.map((s, i) => ({ ...s, i })).filter(s => st.occ === 'food' ? s.tag === 'food' || s.name === 'Decor' : s.tag === st.occ);
+    $('#o-pk').innerHTML = list.length ? list.map(s => `<li><input type="radio" name="pk" id="pk-${s.i}" value="${s.i}"${st.pk === s.i ? ' checked' : ''}><label for="pk-${s.i}">${s.name}<small>${s.price}</small></label></li>`).join('') + `<li><input type="radio" name="pk" id="pk-x" value="x"${st.pk === 'x' ? ' checked' : ''}><label for="pk-x">Not sure yet<small>Help me choose</small></label></li>` : '<li style="color:var(--sage);padding:10px 12px">Choose the occasion first.</li>';
+  }
+  fillPk();
+  const dt = $('#dt'); dt.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  let cur = 0;
+  const msg = t => { $('.msg').textContent = t; };
+  function tab(k, focus = true) {
+    k = Math.max(0, Math.min(TABS.length - 1, k)); if (k === cur && focus !== 'force') { return; }
+    const prev = panels[cur]; cur = k;
+    tb.forEach((b, j) => { b.setAttribute('aria-selected', j === k); b.tabIndex = j === k ? 0 : -1; });
+    if (k === 5) review();
+    msg('');
+    const showNext = () => { panels.forEach((p, j) => p.hidden = j !== k); const f = panels[k].querySelector('input:checked,input,textarea'); focus && f && f.focus({ preventScroll: true }); };
+    if (rm) return showNext();
+    G.to(prev, { opacity: 0, x: -16, duration: .15, onComplete: () => { showNext(); prev.style.opacity = ''; prev.style.transform = ''; G.fromTo(panels[k], { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: .3, ease: 'power2.out' }); } });
+  }
+  const fmtD = v => v ? new Date(v + 'T12:00').toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const pkTxt = () => st.pk === 'x' ? 'Not sure yet, help me choose' : st.pk != null ? `${SERVICES[st.pk].name}, ${SERVICES[st.pk].price}` : '';
+  const vals = () => [['Occasion', st.occ ? OCC.find(o => o[0] === st.occ)[1] : '', 0], ['Package', pkTxt(), 1], ['Date', fmtD(dt.value) + ($('#tm').value ? ', ' + $('#tm').value : ''), 2], ['Place', $('#vn').value.trim(), 3], ['Name', $('#nm').value.trim(), 4]];
+  function review() { $('#rv').innerHTML = vals().map(([k, v]) => `<dt>${k}</dt><dd class="${v ? '' : 'miss'}">${v || 'Not set'}</dd>`).join(''); }
+  function mark() { const v = vals(); v.forEach(([, val], j) => tb[j].classList.toggle('ok', !!val)); }
+  tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); b && tab(tb.indexOf(b)); });
+  tabs.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); tab(cur + 1, false); tb[cur].focus(); } if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); tab(cur - 1, false); tb[cur].focus(); } });
+  $('#o-occ').addEventListener('change', e => { st.occ = e.target.value; st.pk = null; fillPk(); mark(); });
+  $('#o-pk').addEventListener('change', e => { st.pk = e.target.value === 'x' ? 'x' : +e.target.value; mark(); });
+  ['#dt', '#tm', '#vn', '#nm'].forEach(s => $(s).addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); mark(); }));
+  /* coming from a "Book this" link */
+  const q = new URLSearchParams(location.search);
+  if (q.has('s') && SERVICES[+q.get('s')]) { const s = SERVICES[+q.get('s')]; st.occ = OCC.some(o => o[0] === s.tag) ? s.tag : 'events'; st.pk = +q.get('s'); $('#oc-' + st.occ).checked = true; fillPk(); mark(); tab(2, false); }
+  /* d-pad: up and down move through the options on screen, OK confirms and goes to the next setting */
+  const move = d => { const rs = [...panels[cur].querySelectorAll('input[type=radio]')]; if (!rs.length) return; let i = rs.findIndex(r => r.checked); i = i < 0 ? 0 : Math.max(0, Math.min(rs.length - 1, i + d)); rs[i].checked = true; rs[i].dispatchEvent(new Event('change', { bubbles: true })); rs[i].focus({ preventScroll: true }); };
+  $('.pad .u').onclick = () => move(-1); $('.pad .d').onclick = () => move(1);
+  $('.pad .l').onclick = () => tab(cur - 1); $('.pad .r').onclick = () => tab(cur + 1);
+  $('.pad .ok').onclick = () => { if (cur === 5) return $('#f').requestSubmit(); const v = vals()[cur]; if (cur < 5 && v && !v[1] && cur !== 2) return msg('Choose an option first.'); if (cur === 2 && !dt.value) return msg('Pick the day first.'); tab(cur + 1); };
+  $('#f').addEventListener('submit', e => {
+    e.preventDefault();
+    const miss = vals().find(([, v]) => !v);
+    if (miss) { tab(miss[2]); msg(`Set the ${miss[0].toLowerCase()} first.`); const f = panels[miss[2]].querySelector('input'); f && f.type !== 'radio' && f.setAttribute('aria-invalid', 'true'); return; }
+    if (dt.value < dt.min) { tab(2); msg('Pick a date from tomorrow onwards.'); return; }
+    const occ = OCC.find(o => o[0] === st.occ)[1].toLowerCase();
+    const text = `Hi Dakharie Scenes, this is ${$('#nm').value.trim()}. I'd like to book: ${st.pk === 'x' ? `a ${occ} shoot (please help me choose a package)` : pkTxt()}, on ${fmtD(dt.value)}${$('#tm').value ? ' at ' + $('#tm').value : ''}, at ${$('#vn').value.trim()}.${$('#nt').value.trim() ? ' ' + $('#nt').value.trim() : ''} Is the date available?`;
+    const link = wa(text); $('#again').href = link; $('.after').classList.add('on');
+    if (rm) return window.open(link, '_blank', 'noopener');
+    /* the shutter fires: flash, then the screen shows the "photo" saved */
+    G.timeline().to('.flash', { opacity: 1, duration: .06 }).to('.flash', { opacity: 0, duration: .6, ease: 'power2.out' }).add(() => { tab(5); msg(''); $('.rv p').textContent = 'Sent to WhatsApp. Press send there to reach us.'; });
+    setTimeout(() => window.open(link, '_blank', 'noopener'), 450);
+  });
+  if (rm) return;
+  G.from('.cb-hero h1 .ln>span', { yPercent: 105, duration: 1.3, ease: 'expo.out', delay: .1 });
+  G.from('.cb-hero p', { opacity: 0, duration: 1, delay: .6 });
+  /* the camera powers on: body rises, screen lights up, menu rows tick in */
+  G.timeline({ delay: .3 })
+    .from('.cam', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out' })
+    .from('.scr', { filter: 'brightness(0)', duration: .5 }, '-=.4')
+    .from('.tabs button', { opacity: 0, x: -10, duration: .3, stagger: .05 }, '-=.2')
+    .from('.pane section:not([hidden]) li, .pane section:not([hidden]) label', { opacity: 0, duration: .25, stagger: .03 }, '-=.2');
+})();
+</script>
+<script>addEventListener("scroll",()=>document.documentElement.classList.toggle("scrolled",scrollY>40),{passive:true});</script>
+</body>
+</html>
